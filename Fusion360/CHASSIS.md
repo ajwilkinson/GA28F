@@ -1,0 +1,98 @@
+# Stereo chassis: transformer, heatsinks, layout and grounding
+
+`GA28F-Stereo-Amplifier-3D.step` is the whole amplifier: case, transformer, both amp modules, power supply, connectors and wiring routes. In Fusion choose **File > Upload**, then open it. Hide `Top_cover_3mm` to see inside.
+
+![Layout from above](chassis-layout.png)
+
+## Parts
+
+| Part | Choice | Key facts |
+| --- | --- | --- |
+| Transformer | [Toroidy TTSA0500](https://sklep.toroidy.pl/en_US/p/TTSA0500-Transformer-AUDIO-TSA500VA-voltage-to-50-V/319), 500VA, **2 x 35V** | 145 x 56 mm, 4.15 kg, magnetic and electrostatic screens, M6 centre fixing. About €119, made to order in up to 21 working days |
+| Case and heatsinks | [Modushop Dissipante 4U 400 mm](https://modushop.biz/site/index.php?route=product%2Fproduct&product_id=221), 3 mm aluminium covers, plus the inner baseplate | Inside 360 x 400 x 165 mm, outside 440 x 413 x 171 mm. About €326 plus €23 |
+| Phono sockets | 2 x [Neutrik NF2D-B](https://canford.co.uk/Neutrik/NEUTRIK-RCA-PHONO-CONNECTORS-Female-panel-types-D-series), red and white | About £5.40 each + VAT |
+| Speaker posts | 2 x [PSG03584 dual post](https://www.farnell.com/datasheets/3665724.pdf) | 30A, takes 4 mm plugs, spades or bare wire to 3.5 mm. Two 5 mm holes, 19 mm apart |
+| Mains inlet | [Schurter DD11](https://nl.schurter.com/en/datasheet/DD11) or similar: C14 inlet, fuse and 2-pole switch | 10A, 5 x 20 mm fuse |
+
+Prices were read on 24 December 2026 and exclude delivery and any import charges.
+
+## Why 2 x 35V and not Maplin's 39V
+
+The amp is rated +/-55 V maximum. The rails are highest with no music playing:
+
+| Mains | 39V secondary | 35V secondary |
+| --- | --- | --- |
+| 230 V | 56.0 V | 50.2 V |
+| 240 V | 58.5 V | 52.4 V |
+| 253 V (UK upper limit) | 61.8 V | 55.4 V |
+
+These are calculated, assuming 5% transformer regulation and the amps idling. The 39V column agrees with the article's own 55 to 58 V.
+
+The cost is a little power: about 84 W per channel into 8 ohms with both channels driven, against 104 W from 39V. That is under 1 dB.
+
+500VA covers both channels at full continuous power into 8 ohms (about 470VA). 4 ohms would need about 710VA for continuous full power, but 500VA is enough for music. Measure the off-load rails before connecting an amp.
+
+## Heatsinks
+
+Each heatsink section is 200 x 165 x 40 mm and [rated 0.38 °C/W](https://modushop.biz/site/index.php?route=product%2Fproduct&product_id=341). Each amp bolts to one section. The guidance in this repository asks for 0.5 °C/W per amp, or 1 °C/W for 8 ohms only.
+
+| Per channel | Heat | Heatsink rise |
+| --- | --- | --- |
+| Loud music, 8 ohms | about 50 W | 19 °C |
+| Worst-case test tone, 8 ohms | about 66 W | 25 °C |
+| Loud music, 4 ohms | about 77 W | 29 °C |
+
+**Use 1/4 inch (6.35 mm) aluminium angle for the brackets.** All the heat passes through the bracket. A 3 mm one adds roughly 37 °C at 50 W, and 6.35 mm cuts that to about 18 °C. The model still shows the 3 mm bracket from the module file. The thicker one needs longer bolts; check that the MOSFET pins still reach the board.
+
+## Layout
+
+- The transformer sits at the front, farthest from the phono sockets.
+- The power supply is in the centre. AC enters at its front edge and clean DC leaves at the rear, midway between the amps.
+- The amps sit towards the rear, so speaker wires are short.
+- Mains enters on the left and stays along the left floor. The phono sockets are on the right, high up.
+- The blue block is reserved for the speaker relay board (130 x 70 x 60 mm), the tan block for a mains soft start (80 x 80 x 45 mm).
+
+No components overlap in the model.
+
+## Grounding
+
+![Ground plan](ground-plan.png)
+
+This follows Andrew Russell's articles in `Grounding & Construction`, mainly *How to wire up a Power Amplifier*, example 2.
+
+1. **One star.** It is the 0V output on the power supply board, after the capacitors. Nothing connects between the two capacitors.
+2. **Separate wires to it** from each amp's pin 4, each black speaker post and the relay board.
+3. **One link from star to case**, in 2.5 mm² wire, to the earth stud. The mains inlet earth goes to the same stud.
+4. **Phono sockets side by side**, insulated from the case, with their shells joined and one 3.3 nF disc capacitor to the case.
+5. **Input cables** are screened and run high; the left one follows the top of the rear panel. Power and speaker wiring runs lower down. The article takes the input cable round the front, but its power supply is at the front. Here the rear route is shorter and avoids the transformer.
+6. **Twist** each amp's +, 0V and - wires together, the secondary wires together, and live with neutral.
+7. **Rotate the transformer** up to 60 degrees each way before final tightening, to find the quietest position.
+
+Two choices differ from the articles:
+
+- **No hum-breaking resistor.** The later notes say it only helps between the amp's signal ground and power ground. On the GA28F board those share one track, and putting the resistor in the input lead makes hum worse.
+- **No ground lifter at first.** Start with the direct link. If it hums with your source connected, fit a KBPC3504 bridge in that link; there is space for it. The article allows this only where the house wiring has an RCD.
+
+## Safety
+
+- Anodising insulates. Scrape to bare metal and earth every panel and all four heatsinks, then check each one to the inlet earth pin with a meter.
+- The transformer's centre bolt must not touch the lid or any metal above. A second path round the core is a shorted turn.
+- Sheath the mains wiring and insulate every mains terminal.
+
+## Power supply board: changes needed for stereo
+
+The board was drawn for one amp. Before making it:
+
+- Give each amp its own output terminals and its own 3.15A anti-surge fuses. The present pair would carry both channels.
+- Add a proper bolt-down star point. The present terminals would each hold several wires.
+- Put a heatsink on BR1, which now feeds two amps.
+- Leave out the +/-12 V section. There is no preamp, and this transformer has no 12V winding.
+
+A mains soft start is also needed, because a 500VA toroid draws a large surge at switch-on. The maker recommends a limiter. With one fitted, use a 3.15A anti-surge mains fuse.
+
+## Check before drilling
+
+- The phono, speaker post and mains inlet bodies are approximate, and so are their holes. Take the cut-outs from the makers' drawings.
+- Use a meter to confirm that the phono and speaker terminals are insulated from the panel. The pages I found do not state it.
+- The heatsink fins are simplified, and Modushop's own fixing holes are not shown.
+- The STEP file has not been opened in Fusion itself.
