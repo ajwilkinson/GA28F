@@ -60,8 +60,8 @@ No components overlap in the model.
 
 This follows Andrew Russell's articles in `Grounding & Construction`, mainly *How to wire up a Power Amplifier*, example 2.
 
-1. **One star.** It is the 0V output on the power supply board, after the capacitors. Nothing connects between the two capacitors.
-2. **Separate wires to it** from each amp's pin 4, each black speaker post and the relay board.
+1. **One star.** It is the M4 bolt on the power supply board, after the capacitors. Nothing connects between the two capacitors.
+2. **Separate wires to it.** The black speaker posts go to the bolt. Each amp's pin 4 and the relay board's 0V go to their own terminals, which have separate copper to the bolt.
 3. **One link from star to case**, in 2.5 mm² wire, to the earth stud. The mains inlet earth goes to the same stud.
 4. **Phono sockets side by side**, insulated from the case, with their shells joined and one 3.3 nF disc capacitor to the case.
 5. **Input cables** are screened and run high; the left one follows the top of the rear panel. Power and speaker wiring runs lower down. The article takes the input cable round the front, but its power supply is at the front. Here the rear route is shorter and avoids the transformer.
@@ -79,20 +79,35 @@ Two choices differ from the articles:
 - The transformer's centre bolt must not touch the lid or any metal above. A second path round the core is a shorted turn.
 - Sheath the mains wiring and insulate every mains terminal.
 
-## Power supply board: changes needed for stereo
+## Power supply board
 
-The board was drawn for one amp. Before making it:
+| File | What it is |
+| --- | --- |
+| `GA28F-PSU-Stereo.sch` | Schematic, 18 parts, 10 nets |
+| `GA28F-PSU-Stereo.brd` | PCB, 136 x 112 mm, two layers, matches the schematic |
+| `GA28F-PSU-Stereo-3D.step` | 3D model |
 
-- Give each amp its own output terminals and its own 3.15A anti-surge fuses. The present pair would carry both channels.
-- Add a proper bolt-down star point. The present terminals would each hold several wires.
-- Put a heatsink on BR1, which now feeds two amps.
-- Leave out the +/-12 V section. There is no preamp, and this transformer has no 12V winding.
+![Stereo power supply board](psu-stereo-3d.png)
 
-A mains soft start is also needed, because a 500VA toroid draws a large surge at switch-on. The maker recommends a limiter. With one fitted, use a 3.15A anti-surge mains fuse.
+Upload the `.sch` and `.brd` together in Fusion with **Create Electronics Design** ticked. This board replaces the one-amp `GA28F-PSU` in this build. It is the same size, with the same mounting holes. What changed:
+
+- Each amp has its own terminals (J2 left, J3 right) and its own pair of 3.15A anti-surge fuses.
+- The 0V star is an M4 bolt, ST1. Both speaker returns and the single link to the case go there on ring terminals.
+- J4 feeds the relay board through its own 500mA fuse. J5 gives the relay board the two 35V ends, so it can tell when the mains goes off. J5 has no fuse, so keep those two wires short, twisted and well insulated.
+- The +/-12 V section is gone.
+- BR1 is a 15A GBU1506 on a small heatsink, bolted with thermal compound. The heatsink shown is generic: choose one of about 10 °C/W that fits 12 x 30 x 35 mm.
+
+**Transformer connection:** join the end of one 35V winding to the start of the other in J1-3 (0V). The remaining two ends go to J1-1 and J1-2. Before connecting them to the board, check for about 70V AC between those two ends. Near 0V means one winding is reversed.
+
+Long full-power test tones into 4 ohms will blow the 3.15A fuses. That protects the amp, and music will not do it.
+
+Order 2 oz copper if you can. C101 and C102 hold a dangerous charge: the 4k7 resistors take about three minutes to bring them down to a few volts, so measure before touching.
+
+A mains soft start is still needed, because a 500VA toroid draws a large surge at switch-on. The maker recommends a limiter. With one fitted, use a 3.15A anti-surge mains fuse.
 
 ## Check before drilling
 
 - The phono, speaker post and mains inlet bodies are approximate, and so are their holes. Take the cut-outs from the makers' drawings.
 - Use a meter to confirm that the phono and speaker terminals are insulated from the panel. The pages I found do not state it.
 - The heatsink fins are simplified, and Modushop's own fixing holes are not shown.
-- The STEP file has not been opened in Fusion itself.
+- None of these files has been opened in Fusion itself.
