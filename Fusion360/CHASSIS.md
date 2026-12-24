@@ -50,7 +50,8 @@ Each heatsink section is 200 x 165 x 40 mm and [rated 0.38 °C/W](https://modush
 - The power supply is in the centre. AC enters at its front edge and clean DC leaves at the rear, midway between the amps.
 - The amps sit towards the rear, so speaker wires are short.
 - Mains enters on the left and stays along the left floor. The phono sockets are on the right, high up.
-- The blue block is reserved for the speaker relay board (130 x 70 x 60 mm), the tan block for a mains soft start (80 x 80 x 45 mm).
+- The speaker relay board (`GA28F-Speaker-Relay`, wiring in `SPEAKER-RELAY.md`) sits between the power supply and the speaker posts.
+- The tan block is space for a mains soft start (80 x 80 x 45 mm), which is not designed yet.
 
 No components overlap in the model.
 
@@ -62,6 +63,7 @@ This follows Andrew Russell's articles in `Grounding & Construction`, mainly *Ho
 
 1. **One star.** It is the M4 bolt on the power supply board, after the capacitors. Nothing connects between the two capacitors.
 2. **Separate wires to it.** The black speaker posts go to the bolt. Each amp's pin 4 and the relay board's 0V go to their own terminals, which have separate copper to the bolt.
+   The relay board also has a thick 0V wire from J1 and J2 to that channel's black post, to short the speaker while it is muted.
 3. **One link from star to case**, in 2.5 mm² wire, to the earth stud. The mains inlet earth goes to the same stud.
 4. **Phono sockets side by side**, insulated from the case, with their shells joined and one 3.3 nF disc capacitor to the case.
 5. **Input cables** are screened and run high; the left one follows the top of the rear panel. Power and speaker wiring runs lower down. The article takes the input cable round the front, but its power supply is at the front. Here the rear route is shorter and avoids the transformer.
@@ -93,7 +95,7 @@ Upload the `.sch` and `.brd` together in Fusion with **Create Electronics Design
 
 - Each amp has its own terminals (J2 left, J3 right) and its own pair of 3.15A anti-surge fuses.
 - The 0V star is an M4 bolt, ST1. Both speaker returns and the single link to the case go there on ring terminals.
-- J4 feeds the relay board through its own 500mA fuse. J5 gives the relay board the two 35V ends, so it can tell when the mains goes off. J5 has no fuse, so keep those two wires short, twisted and well insulated.
+- J4 feeds the relay board through its own 500mA fuse: pin 1 to its J3 +rail, pin 2 to its J3 0V. J5 takes the two 35V ends to the relay board's two J3 AC pins, so it can tell when the mains goes off. J5 has no fuse, so keep those two wires twisted, well insulated and away from sharp edges.
 - The +/-12 V section is gone.
 - BR1 is a 15A GBU1506 on a small heatsink, bolted with thermal compound. The heatsink shown is generic: choose one of about 10 °C/W that fits 12 x 30 x 35 mm.
 
