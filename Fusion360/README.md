@@ -62,3 +62,7 @@ Check before making it:
 - Component sizes are typical values. Check them against the parts you buy, C101 and C102 above all.
 - Order 2 oz copper if you can, for the capacitor charging current.
 - C101 and C102 hold a dangerous charge. The 4k7 bleed resistors take about three minutes to bring them down to a few volts, so measure before touching.
+
+## Speaker relay board
+
+Stops the power-on thump and protects the speakers. See [SPEAKER-RELAY.md](SPEAKER-RELAY.md).
