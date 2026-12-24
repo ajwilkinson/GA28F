@@ -13,6 +13,9 @@
 | Phono sockets | 2 x [Neutrik NF2D-B](https://canford.co.uk/Neutrik/NEUTRIK-RCA-PHONO-CONNECTORS-Female-panel-types-D-series), red and white | About £5.40 each + VAT |
 | Speaker posts | 2 x [PSG03584 dual post](https://www.farnell.com/datasheets/3665724.pdf) | 30A, takes 4 mm plugs, spades or bare wire to 3.5 mm. Two 5 mm holes, 19 mm apart |
 | Mains inlet | [Schurter DD11](https://nl.schurter.com/en/datasheet/DD11) or similar: C14 inlet, fuse and 2-pole switch | 10A, 5 x 20 mm fuse |
+| Mains soft start | [ATL HiFi soft start v2](https://www.atlhifi.com/shop/assembled-pcbs/soft-start-inrush-current-limiter-for-toroidal-transformers-assembled-tested-v2/), assembled, without the power switch relay | 100 x 50 mm, for 300 to 3000VA toroids. €52.80 with VAT, €44 without |
+| Thermal cut-out | [Selco SWTC-262-3535](https://uk.rs-online.com/web/p/thermal-fuses/1117805) (RS 111-7805) | 128 °C, 10A, 250V AC. Sold in tens, £15.17 + VAT |
+| Mains fuse | 5 x 20 mm, 3.15A anti-surge (T3.15A), 250V | Fits the inlet's fuse drawer |
 
 Prices were read on 24 December 2026 and exclude delivery and any import charges.
 
@@ -51,7 +54,7 @@ Each heatsink section is 200 x 165 x 40 mm and [rated 0.38 °C/W](https://modush
 - The amps sit towards the rear, so speaker wires are short.
 - Mains enters on the left and stays along the left floor. The phono sockets are on the right, high up.
 - The speaker relay board (`GA28F-Speaker-Relay`, wiring in `SPEAKER-RELAY.md`) sits between the power supply and the speaker posts.
-- The tan block is space for a mains soft start (80 x 80 x 45 mm), which is not designed yet.
+- The mains soft start is at the front left, beside the transformer and as far from the phono sockets as it can go.
 
 No components overlap in the model.
 
@@ -105,11 +108,24 @@ Long full-power test tones into 4 ohms will blow the 3.15A fuses. That protects 
 
 Order 2 oz copper if you can. C101 and C102 hold a dangerous charge: the 4k7 resistors take about three minutes to bring them down to a few volts, so measure before touching.
 
-A mains soft start is still needed, because a 500VA toroid draws a large surge at switch-on. The maker recommends a limiter. With one fitted, use a 3.15A anti-surge mains fuse.
+## Mains soft start
+
+A 500VA toroid draws a large surge at switch-on, which can blow a correctly sized fuse. The module puts resistors in series with the mains, then a relay bypasses them after about 3.5 seconds. The speakers connect about 5 seconds after power-on, so the bypass comes first. Do not use a motor soft starter: those chop the mains waveform, which can upset a toroid.
+
+**When ordering**, say it is for a 500VA toroid on 230V and ask for about 50 ohms in total. The stock resistors suit about 3000VA, and the seller asks buyers with smaller transformers to get in touch. By calculation, 50 ohms limits the surge to about 7A, even at 253V.
+
+**Mains path:** inlet, T3.15A fuse and 2-pole switch, then the thermal cut-out in the live wire, then the module, then the transformer primary.
+
+**Thermal cut-out:** the maker lists no protection if the bypass relay fails to close. The resistors would then overheat when music plays. Hold the cut-out firmly against the resistor bodies so it disconnects the mains if they do. Its metal case is live, so cover it with high-temperature sleeving. Crimp its leads, because soldering can trip it.
+
+**Fitting:** the whole board is at mains voltage. Use nylon spacers, an insulating sheet underneath and a cover over the top, and keep it at least 6 mm from any metal.
+
+**In use:** wait about 10 seconds before switching back on. The maker does not say how quickly the timer resets.
 
 ## Check before drilling
 
 - The phono, speaker post and mains inlet bodies are approximate, and so are their holes. Take the cut-outs from the makers' drawings.
 - Use a meter to confirm that the phono and speaker terminals are insulated from the panel. The pages I found do not state it.
+- The soft start's board size is the maker's. Its height, mounting holes and parts are my estimates, so mark out its holes from the real board.
 - The heatsink fins are simplified, and Modushop's own fixing holes are not shown.
 - None of these files has been opened in Fusion itself.
